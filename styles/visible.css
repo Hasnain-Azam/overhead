@@ -1,0 +1,35 @@
+/* Naked-eye visibility section (src/features/visible.js) */
+.vis-note { margin: 0 0 10px; max-width: 62ch; }
+.vis-note:last-child { margin: 10px 0 0; }
+.vis-none { margin: 2px 0 8px; color: var(--ink); font-weight: 600; font-size: .9375rem; }
+
+.vis-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.vis-list > li { border-bottom: 1px solid var(--line); min-width: 0; }
+.vis-list > li.best { box-shadow: inset 2px 0 0 var(--probable); }
+
+.vis-row {
+  display: grid; gap: 1px; width: 100%; min-width: 0; padding: 9px 8px 10px 10px;
+  background: none; border: 0; text-align: left; color: var(--ink-2);
+  transition: background-color .15s;
+}
+.vis-row:hover, .vis-row[aria-expanded="true"] { background: var(--wash); }
+.vis-row:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.vis-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; color: var(--ink); }
+.vis-when { font-weight: 700; font-size: .9375rem; }
+.vis-there { font-weight: 400; color: var(--ink-2); font-size: .875rem; }
+.vis-name { display: inline-flex; align-items: baseline; gap: 8px; font-weight: 600; }
+.vis-best { padding: 0 7px; border: 1px solid var(--probable); border-radius: 999px; color: var(--probable); font-size: .75rem; font-weight: 600; line-height: 1.5; }
+.vis-fact { color: var(--ink); overflow-wrap: anywhere; }
+.vis-path { overflow-wrap: anywhere; }
+
+.vis-more { padding: 2px 8px 12px 10px; background: var(--wash); }
+.vis-more dl { margin: 0 0 8px; display: grid; gap: 6px; }
+.vis-more dl > div { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 10px; }
+.vis-more dt { color: var(--ink-2); }
+.vis-more dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.vis-more dd b { font-weight: 700; margin-right: 4px; }
+.vis-more p { max-width: 62ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vis-row { transition: none; }
+}

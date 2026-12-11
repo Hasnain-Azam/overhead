@@ -1,0 +1,42 @@
+/* Saved places and alerts: the panel section, the landing entries, and the in-page notices. */
+.al > div > * + * { margin-top: 10px; }
+.al p { max-width: 52ch; }
+.al .back { color: var(--ink); font-size: inherit; }
+.al .al-sub { margin-top: 16px; }
+.al-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.al-row p { flex: 1 1 180px; min-width: 0; }
+.al .btn { flex: none; color: var(--ink); font-size: .875rem; }
+.al .btn.solid { color: var(--bg); }
+
+.al-check { display: flex; align-items: flex-start; gap: 10px; min-height: 28px; padding: 3px 0; color: var(--ink); cursor: pointer; }
+.al-check input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--ink); cursor: pointer; }
+.al-main { font-weight: 600; }
+.al fieldset { min-width: 0; margin-inline: 0; padding: 10px 12px 12px; border: 1px solid var(--line); border-radius: 3px; }
+.al fieldset > * + * { margin-top: 4px; }
+.al legend { padding: 0 6px; margin-left: -6px; color: var(--ink); font-weight: 600; }
+.al-lead { display: block; margin-top: 10px !important; color: var(--ink); }
+.al select { display: block; width: 100%; max-width: 240px; height: 38px; padding: 0 10px; font: inherit; color: var(--ink); background: var(--solid); border: 1px solid var(--line); border-radius: 3px; }
+.al select:hover { border-color: var(--ink); }
+#al-live > * + * { margin-top: 8px; }
+#al-status { color: var(--ink); }
+#al-stale { padding-top: 8px; border-top: 1px solid var(--line); }
+#al-stale .back { margin-top: 4px; }
+.al-fine { padding-top: 10px; border-top: 1px solid var(--line); }
+
+/* landing: saved places sit under the hint and look like the sample places */
+.samples.al-home { margin-top: 10px; }
+
+/* in-page notices, for when a browser notification can't be shown (and as a record when it can) */
+.al-tray { position: fixed; z-index: 6; top: 64px; left: calc(var(--panel-w) + 32px); width: min(360px, calc(100vw - var(--panel-w) - 48px)); display: grid; gap: 8px; pointer-events: none; }
+.al-note { pointer-events: auto; padding: 12px 14px; background: var(--solid); border: 1px solid var(--line); border-left: 3px solid var(--probable); border-radius: 3px; font-size: .875rem; color: var(--ink-2); animation: settle .4s var(--ease) both; }
+.al-note b { display: block; color: var(--ink); font-weight: 700; overflow-wrap: anywhere; }
+.al-note p { margin-top: 2px; }
+.al-note div { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; }
+.al-note .back { color: var(--ink); }
+
+@media (max-width: 899px) {
+  .al-tray { top: 100px; left: 10px; right: 10px; width: auto; max-height: 45dvh; overflow-y: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .al-note { animation: none; }
+}

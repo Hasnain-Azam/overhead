@@ -1,0 +1,11 @@
+{
+  "name": "overhead",
+  "private": true,
+  "type": "module",
+  "description": "Every satellite that passed over a place in the last 7 days, and the pictures they took.",
+  "scripts": {
+    "catalog": "node scripts/fetch-catalog.mjs",
+    "start": "python3 -m http.server 8000",
+    "test": "node --test"
+  }
+}

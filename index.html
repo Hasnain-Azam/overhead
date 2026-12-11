@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overhead: every satellite that passed over you this week</title>
+  <meta name="description" content="Enter any place on Earth. See every satellite that passed over it in the last 7 days, the ones due in the next 24 hours, and the pictures they took.">
+  <meta name="theme-color" content="#04060A">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2304060A'/%3E%3Cpath d='M6 26 26 6' stroke='%23FF5A88' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preload" href="vendor/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles/live.css">
+  <link rel="stylesheet" href="styles/visible.css">
+  <link rel="stylesheet" href="styles/compare.css">
+  <link rel="stylesheet" href="styles/alerts.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body data-mode="landing">
+  <div id="stage" aria-label="The Earth, with every satellite in low orbit where it is right now"></div>
+
+  <header class="top">
+    <a class="brand" href="./">Overhead</a>
+    <p class="moment" id="moment"></p>
+    <button type="button" class="link" id="about-open">How this works</button>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <h1><span><i>What flew over</i></span> <span><i>you this week,</i></span> <span><i>and what it saw.</i></span></h1>
+      <p class="lede">Name any place on Earth. Your browser replays a week of orbits, lists every satellite that had the place in view, and digs out the pictures they took.</p>
+      <div id="search-home">
+        <form class="search" id="search" role="search" autocomplete="off">
+          <label for="place">Place</label>
+          <div class="field">
+            <input id="place" type="text" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list" placeholder="A town, an address, or 38.72, -9.14" spellcheck="false">
+            <ul id="suggest" role="listbox" hidden></ul>
+          </div>
+          <button type="submit">Find passes</button>
+          <button type="button" class="quiet" id="locate">Use my location</button>
+        </form>
+        <p class="status" id="search-status" role="status"></p>
+      </div>
+      <p class="samples" id="samples">Or start with</p>
+      <p class="hint">Or click anywhere on the globe to drop a pin.</p>
+      <div id="x-home"></div>
+    </section>
+
+    <section class="panel" id="panel" data-view="list" aria-label="Passes over the place">
+      <div id="search-panel"></div>
+      <h1 id="title"></h1>
+      <div class="summary">
+        <p class="count" id="count" role="status"></p>
+        <p class="geo" id="geo"></p>
+      </div>
+      <div class="gallery" id="gallery" hidden aria-label="Pictures taken of this place this week"></div>
+      <div class="extras" id="extras">
+        <div id="x-live"></div>
+        <div id="x-visible"></div>
+        <div id="x-alerts"></div>
+        <div id="x-compare"></div>
+      </div>
+      <div id="week-panel"></div>
+      <div class="passes" id="passes" aria-live="polite"></div>
+    </section>
+
+    <div id="week-dock" class="dock">
+      <section class="week" id="week" aria-label="Passes by time">
+        <div class="week-head">
+          <h2>The last 7 days, and the next 24 hours</h2>
+          <div class="chips" id="chips" role="group" aria-label="Show or hide kinds of pass"></div>
+        </div>
+        <div class="strip">
+          <canvas id="strip" role="img" aria-label="Timeline of passes. The same passes are in the list."></canvas>
+          <div class="tip" id="tip" hidden></div>
+        </div>
+        <p class="strip-note" id="strip-note"></p>
+      </section>
+    </div>
+
+    <div class="map-ctl" id="map-ctl">
+      <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+      <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+      <button type="button" id="recentre">Re-centre</button>
+    </div>
+  </main>
+
+  <footer class="hud">
+    <p id="orbits"></p>
+    <p id="sun"></p>
+  </footer>
+
+  <dialog id="viewer" aria-label="Pictures taken of this place this week">
+    <div class="v-top"><div class="tabs" id="v-tabs" role="group" aria-label="Kinds of picture"></div><button type="button" class="link" id="v-close">Close</button></div>
+    <div class="v-stage"><button type="button" class="v-step" data-step="-1" aria-label="Previous picture">‹</button>
+      <div class="v-frame"><p class="wait" id="v-wait">Fetching the picture…</p><img id="v-img" alt=""><span class="here"></span></div>
+      <button type="button" class="v-step" data-step="1" aria-label="Next picture">›</button></div>
+    <div class="v-cap"><p id="v-text"></p><button type="button" class="btn solid" id="v-pass">Open this pass</button></div>
+    <div class="v-thumbs" id="v-thumbs"></div>
+  </dialog>
+
+  <dialog id="about" aria-labelledby="about-title">
+    <button type="button" class="link" id="about-close">Close</button>
+    <h2 id="about-title">How to read it</h2>
+    <dl id="terms"></dl>
+    <h2>What it can’t tell you</h2>
+    <p>The public pictures are 10 metres a pixel at best. A car is smaller than one pixel, so nobody can be picked out.</p>
+    <p>The sharpest commercial cameras see down to about 30 cm, and their operators don’t publish where they pointed. Most military satellites aren’t in public catalogues at all, so they aren’t here.</p>
+    <p>Archives publish hours to days after a picture is taken. A pass from this morning may be upgraded to “photographed” tomorrow.</p>
+    <h2>Where it comes from</h2>
+    <p>Orbits from <a href="https://celestrak.org/">CelesTrak</a>, propagated in your browser with <a href="https://github.com/shashwatak/satellite-js">satellite.js</a>. Sentinel and Landsat pictures from the <a href="https://planetarycomputer.microsoft.com/">Microsoft Planetary Computer</a>. Weather mosaics, the globe’s clouds (from a recent day’s VIIRS mosaic), the Blue Marble and the night lights from <a href="https://earthdata.nasa.gov/gibs">NASA GIBS</a>. City names from <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0), kept in the page; other place search by <a href="https://photon.komoot.io/">Photon</a>, on OpenStreetMap data.</p>
+    <p>City names are looked up in a list that ships with the page. Anything else you type is sent to the place search, and the coordinates of the place go to the image archives. Saved places and alert settings stay in this browser.</p>
+  </dialog>
+</body>
+</html>

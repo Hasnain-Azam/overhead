@@ -1,0 +1,13 @@
+/* Who is looking right now */
+.live-say { color: var(--ink); }
+.live-h { margin-top: 12px; font-size: .8125rem; font-weight: 650; color: var(--ink-2); }
+.live-list { margin-top: 6px; border-top: 1px solid var(--wash); }
+.live-row { display: grid; grid-template-columns: 9px minmax(0, 1fr) auto; column-gap: 12px; align-items: center; width: 100%; min-height: 44px; padding: 5px 6px 5px 0; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--wash); color: var(--ink); }
+.live-row:hover { background: var(--wash); }
+.live-row:focus-visible { outline-offset: -2px; }
+.live-row i { grid-row: 1 / span 2; width: 9px; height: 30px; background: var(--c); }
+.live-row .nm { font-size: .9375rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live-row .cd { font-size: .875rem; font-stretch: var(--narrow); white-space: nowrap; text-align: right; }
+.live-row .ty { grid-column: 2 / span 2; font-size: .8125rem; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live-next .live-row .cd { color: var(--ink-2); }
+.live-geo { margin-top: 10px; font-size: .8125rem; }
